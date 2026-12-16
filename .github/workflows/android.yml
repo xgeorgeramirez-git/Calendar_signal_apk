@@ -2,7 +2,6 @@ name: Calendar Android
 on:
   push:
     branches: [main]
-    tags: ['v*']
     paths: ['android/**', '.github/workflows/android.yml']
   workflow_dispatch:
 permissions:
@@ -60,33 +59,47 @@ jobs:
             android/app/build/outputs/androidTest-results/
             screenshots/
           retention-days: 14
+      - name: Check whether this version is already released
+        id: release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(sed -n "s/^ *versionName '\\(.*\\)'.*/\\1/p" android/app/build.gradle)
+          tag="v${version#ver.}"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Релиз $tag уже есть — только тесты."
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Новая версия $version — будет выпуск $tag."
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Sign and verify the installable APK
-        if: (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || startsWith(github.ref, 'refs/tags/v')
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || steps.release.outputs.needed == 'true')
         env:
           CALENDAR_SIGNING_PASSWORD: ${{ secrets.CALENDAR_SIGNING_PASSWORD }}
           CALENDAR_SIGNING_PEM_B64: ${{ secrets.CALENDAR_SIGNING_PEM_B64 }}
           CALENDAR_CERT_SHA256: ${{ vars.CALENDAR_CERT_SHA256 }}
         run: bash android/sign-distribution.sh
       - uses: actions/upload-artifact@v4
-        if: (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || startsWith(github.ref, 'refs/tags/v')
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || steps.release.outputs.needed == 'true')
         with:
           name: calendar-apk
           path: deliverables/
           if-no-files-found: error
           retention-days: 90
       - name: Publish GitHub release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.ref == 'refs/heads/main' && steps.release.outputs.needed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag="${GITHUB_REF_NAME}"
+          tag="${{ steps.release.outputs.tag }}"
           apk=$(ls deliverables/calendar-*.apk)
           version=$(basename "$apk" .apk); version="${version#calendar-}"
-          [ "v${version#ver.}" = "$tag" ] || { echo "Метка $tag не совпадает с версией $version"; exit 1; }
-          if gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "Релиз $tag уже есть — повысьте versionCode/versionName для нового выпуска"; exit 1
-          fi
+          [ "v${version#ver.}" = "$tag" ] || { echo "Метка $tag не совпадает с версией APK $version"; exit 1; }
           gh release create "$tag" "$apk" deliverables/SHA256SUMS.txt deliverables/verification.txt \
-            -R "$GITHUB_REPOSITORY" --title "Календарь напоминаний $version" \
-            --notes "Подписанный APK $version. Сертификат SHA-256: $(cat android/signing/calendar-cert.sha256 2>/dev/null || echo 'см. verification.txt')"
+            -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Календарь напоминаний $version" \
+            --notes "Подписанный APK $version. Сертификат SHA-256: $(cat android/signing/calendar-cert.sha256)"
