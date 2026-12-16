@@ -19,3 +19,6 @@ deliverables/
 calendar-backup-*.json
 screenshots/
 device-diagnostics/
+
+# Постоянный ключ подписи: только зашифрованный PEM, пароль в Repository secret
+!android/signing/calendar-signing.pem

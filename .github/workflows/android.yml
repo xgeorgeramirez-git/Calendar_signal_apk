@@ -2,10 +2,11 @@ name: Calendar Android
 on:
   push:
     branches: [main]
+    tags: ['v*']
     paths: ['android/**', '.github/workflows/android.yml']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: calendar-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
@@ -60,16 +61,32 @@ jobs:
             screenshots/
           retention-days: 14
       - name: Sign and verify the installable APK
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || startsWith(github.ref, 'refs/tags/v')
         env:
           CALENDAR_SIGNING_PASSWORD: ${{ secrets.CALENDAR_SIGNING_PASSWORD }}
           CALENDAR_SIGNING_PEM_B64: ${{ secrets.CALENDAR_SIGNING_PEM_B64 }}
           CALENDAR_CERT_SHA256: ${{ vars.CALENDAR_CERT_SHA256 }}
         run: bash android/sign-distribution.sh
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || startsWith(github.ref, 'refs/tags/v')
         with:
           name: calendar-apk
           path: deliverables/
           if-no-files-found: error
           retention-days: 90
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          apk=$(ls deliverables/calendar-*.apk)
+          version=$(basename "$apk" .apk); version="${version#calendar-}"
+          [ "v${version#ver.}" = "$tag" ] || { echo "Метка $tag не совпадает с версией $version"; exit 1; }
+          if gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Релиз $tag уже есть — повысьте versionCode/versionName для нового выпуска"; exit 1
+          fi
+          gh release create "$tag" "$apk" deliverables/SHA256SUMS.txt deliverables/verification.txt \
+            -R "$GITHUB_REPOSITORY" --title "Календарь напоминаний $version" \
+            --notes "Подписанный APK $version. Сертификат SHA-256: $(cat android/signing/calendar-cert.sha256 2>/dev/null || echo 'см. verification.txt')"
