@@ -1,0 +1,60 @@
+name: Create signing key
+# Одноразовое создание постоянного ключа подписи APK.
+# Пароль владелец задаёт сам в Repository secret CALENDAR_SIGNING_PASSWORD.
+# Ключ сохраняется в репозитории только в зашифрованном виде (PKCS#8, AES-256).
+# Если ключ уже есть, сценарий ничего не меняет: замена ключа запрещена.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/create-signing-key.yml']
+permissions:
+  contents: write
+concurrency:
+  group: create-signing-key
+  cancel-in-progress: false
+jobs:
+  key:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create encrypted key and certificate
+        env:
+          CALENDAR_SIGNING_PASSWORD: ${{ secrets.CALENDAR_SIGNING_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          dir=android/signing
+          if [ -e "$dir/calendar-signing.pem" ]; then
+            echo "Ключ уже существует — замена запрещена, ничего не делаю."
+            exit 0
+          fi
+          if [ "${#CALENDAR_SIGNING_PASSWORD}" -lt 16 ]; then
+            echo "Секрет CALENDAR_SIGNING_PASSWORD не задан или короче 16 символов."
+            exit 1
+          fi
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 \
+            -aes-256-cbc -pass env:CALENDAR_SIGNING_PASSWORD -out "$work/key.pem"
+          grep -q 'BEGIN ENCRYPTED PRIVATE KEY' "$work/key.pem"
+          openssl req -new -x509 -sha256 -days 10950 -key "$work/key.pem" \
+            -passin env:CALENDAR_SIGNING_PASSWORD \
+            -subj '/CN=Calendar ru.dharma.calendar' -out "$work/cert.pem"
+          mkdir -p "$dir"
+          cat "$work/key.pem" "$work/cert.pem" > "$dir/calendar-signing.pem"
+          openssl x509 -in "$work/cert.pem" -outform DER | sha256sum | cut -d' ' -f1 > "$dir/calendar-cert.sha256"
+          # Проверка, что ключ открывается паролем так же, как при подписи
+          openssl pkcs12 -export -in "$dir/calendar-signing.pem" -inkey "$dir/calendar-signing.pem" -name calendar \
+            -passin env:CALENDAR_SIGNING_PASSWORD -passout env:CALENDAR_SIGNING_PASSWORD -out "$work/check.p12"
+          chmod 644 "$dir/calendar-signing.pem" "$dir/calendar-cert.sha256"
+          echo "Отпечаток сертификата SHA-256: $(cat "$dir/calendar-cert.sha256")"
+      - name: Commit key
+        run: |
+          set -euo pipefail
+          git add -f android/signing/calendar-signing.pem android/signing/calendar-cert.sha256
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Постоянный ключ подписи APK (зашифрован паролем владельца)'
+          git push origin HEAD:main
