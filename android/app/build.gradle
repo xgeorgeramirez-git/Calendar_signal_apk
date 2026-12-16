@@ -1,0 +1,39 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'ru.dharma.calendar'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'ru.dharma.calendar'
+        minSdk 26
+        targetSdk 35
+        versionCode 26
+        versionName 'ver.1.0.11'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        def origin = System.getenv('GITHUB_REPOSITORY') ?: ''
+        if (origin && !(origin ==~ /[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+/)) throw new GradleException("Invalid GitHub repository")
+        buildConfigField 'String', 'ACTIONS_URL', '"' + (origin ? "https://github.com/${origin}/actions" : "https://github.com/") + '"'
+        buildConfigField 'String', 'BUILD_DATE', '"' + java.time.LocalDate.now(java.time.ZoneId.of('Europe/Moscow')).format(java.time.format.DateTimeFormatter.ofPattern('dd.MM.uuuu')) + '"'
+    }
+    testBuildType 'release'
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        debug {
+            if (System.getenv('CI') == 'true') {
+                storeFile rootProject.file('ci-test-signing.keystore')
+                storeType 'PKCS12'
+                storePassword 'android'
+                keyAlias 'androiddebugkey'
+                keyPassword 'android'
+            }
+        }
+    }
+    buildTypes { debug { signingConfig signingConfigs.debug }; release { signingConfig signingConfigs.debug; debuggable false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
+}
+

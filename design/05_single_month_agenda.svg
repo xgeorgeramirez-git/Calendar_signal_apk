@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<rect width="390" height="844" fill="#F7F9FC"/>
+<g font-family="sans-serif" fill="#304350">
+<rect x="16" y="32" width="358" height="48" rx="12" fill="white"/>
+<text x="25" y="63" font-size="28" fill="#304350" >≡</text>
+<text x="64" y="63" font-size="30" fill="#6579A0" >☸</text>
+<text x="108" y="61" font-size="18.4" fill="#304350" >Календарь</text>
+<text x="301" y="61" font-size="13" fill="#304350" >Сегодня</text>
+<rect x="16" y="89" width="358" height="40" rx="12" fill="white"/>
+<text x="31" y="115" font-size="26" fill="#304350" >‹</text>
+<text x="121" y="115" font-size="18" fill="#304350" >Октябрь 2026</text>
+<text x="350" y="115" font-size="26" fill="#304350" >›</text>
+<rect x="16" y="136" width="358" height="38" rx="12" fill="#EDF3FC"/>
+<rect x="19" y="139" width="86" height="32" rx="10" fill="#77A9EB"/>
+<text x="35" y="160" font-size="13" fill="white" >1 мес.</text>
+<text x="122" y="160" font-size="13" fill="#536B8B" >3 мес.</text>
+<text x="212" y="160" font-size="13" fill="#536B8B" >6 мес.</text>
+<text x="298" y="160" font-size="13" fill="#536B8B" >12 мес.</text>
+<rect x="16" y="183" width="358" height="307" rx="12" fill="white"/>
+<text x="31" y="204" font-size="12" fill="#304350" >Пн</text>
+<text x="82" y="204" font-size="12" fill="#304350" >Вт</text>
+<text x="133" y="204" font-size="12" fill="#304350" >Ср</text>
+<text x="184" y="204" font-size="12" fill="#304350" >Чт</text>
+<text x="235" y="204" font-size="12" fill="#304350" >Пт</text>
+<text x="286" y="204" font-size="12" fill="#304350" >Сб</text>
+<text x="337" y="204" font-size="12" fill="#304350" >Вс</text>
+<rect x="171" y="216" width="47" height="48" rx="6" fill="#FFFFFF"/>
+<rect x="171" y="216" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="184" y="247" font-size="20" fill="#304350" >1</text>
+<rect x="222" y="216" width="47" height="48" rx="6" fill="#FFFFFF"/>
+<rect x="222" y="216" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="235" y="247" font-size="20" fill="#304350" >2</text>
+<rect x="273" y="216" width="47" height="48" rx="6" fill="#F1F3F5"/>
+<rect x="273" y="216" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="286" y="247" font-size="20" fill="#304350" >3</text>
+<rect x="324" y="216" width="47" height="48" rx="6" fill="#F1F3F5"/>
+<rect x="324" y="216" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="337" y="247" font-size="20" fill="#304350" >4</text>
+<rect x="18" y="269" width="47" height="48" rx="6" fill="#FFFFFF"/>
+<rect x="18" y="269" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="31" y="300" font-size="20" fill="#304350" >5</text>
+<rect x="69" y="269" width="47" height="48" rx="6" fill="#FFFFFF"/>
+<rect x="69" y="269" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="82" y="300" font-size="20" fill="#304350" >6</text>
+<rect x="120" y="269" width="47" height="48" rx="6" fill="#FFFFFF"/>
+<rect x="120" y="269" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="133" y="300" font-size="20" fill="#304350" >7</text>
+<rect x="171" y="269" width="47" height="48" rx="6" fill="#FFFFFF"/>
+<rect x="171" y="269" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="184" y="300" font-size="20" fill="#304350" >8</text>
+<rect x="222" y="269" width="47" height="48" rx="6" fill="#FFFFFF"/>
+<rect x="222" y="269" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="235" y="300" font-size="20" fill="#304350" >9</text>
+<rect x="273" y="269" width="47" height="48" rx="6" fill="#F1F3F5"/>
+<rect x="273" y="269" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="286" y="300" font-size="20" fill="#304350" >10</text>
+<rect x="324" y="269" width="47" height="48" rx="6" fill="#F1F3F5"/>
+<rect x="324" y="269" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="337" y="300" font-size="20" fill="#304350" >11</text>
+<rect x="18" y="322" width="47" height="48" rx="6" fill="#FFFFFF"/>
+<rect x="18" y="322" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="31" y="353" font-size="20" fill="#304350" >12</text>
+<rect x="69" y="322" width="47" height="48" rx="6" fill="#E6F1FC"/>
+<rect x="69" y="322" width="47" height="48" rx="6" fill="none" stroke="#65A8D3"/>
+<text x="82" y="353" font-size="20" fill="#304350" >13</text>
+<rect x="120" y="322" width="47" height="48" rx="6" fill="#FFFFFF"/>
+<rect x="120" y="322" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="133" y="353" font-size="20" fill="#304350" >14</text>
+<rect x="171" y="322" width="47" height="48" rx="6" fill="#FFFFFF"/>
+<rect x="171" y="322" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="184" y="353" font-size="20" fill="#304350" >15</text>
+<rect x="222" y="322" width="47" height="48" rx="6" fill="#FFFFFF"/>
+<rect x="222" y="322" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="235" y="353" font-size="20" fill="#304350" >16</text>
+<rect x="273" y="322" width="47" height="48" rx="6" fill="#F1F3F5"/>
+<rect x="273" y="322" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="286" y="353" font-size="20" fill="#304350" >17</text>
+<rect x="324" y="322" width="47" height="48" rx="6" fill="#F1F3F5"/>
+<rect x="324" y="322" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="337" y="353" font-size="20" fill="#304350" >18</text>
+<rect x="18" y="375" width="47" height="48" rx="6" fill="#FFFFFF"/>
+<rect x="18" y="375" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="31" y="406" font-size="20" fill="#304350" >19</text>
+<rect x="69" y="375" width="47" height="48" rx="6" fill="#FFFFFF"/>
+<rect x="69" y="375" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="82" y="406" font-size="20" fill="#304350" >20</text>
+<rect x="120" y="375" width="47" height="48" rx="6" fill="#FFFFFF"/>
+<rect x="120" y="375" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="133" y="406" font-size="20" fill="#304350" >21</text>
+<rect x="171" y="375" width="47" height="48" rx="6" fill="#FFFFFF"/>
+<rect x="171" y="375" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="184" y="406" font-size="20" fill="#304350" >22</text>
+<rect x="222" y="375" width="47" height="48" rx="6" fill="#FFFFFF"/>
+<rect x="222" y="375" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="235" y="406" font-size="20" fill="#304350" >23</text>
+<rect x="273" y="375" width="47" height="48" rx="6" fill="#F1F3F5"/>
+<rect x="273" y="375" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="286" y="406" font-size="20" fill="#304350" >24</text>
+<rect x="324" y="375" width="47" height="48" rx="6" fill="#F1F3F5"/>
+<rect x="324" y="375" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="337" y="406" font-size="20" fill="#304350" >25</text>
+<rect x="18" y="428" width="47" height="48" rx="6" fill="#FFFFFF"/>
+<rect x="18" y="428" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="31" y="459" font-size="20" fill="#304350" >26</text>
+<rect x="69" y="428" width="47" height="48" rx="6" fill="#FFFFFF"/>
+<rect x="69" y="428" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="82" y="459" font-size="20" fill="#304350" >27</text>
+<rect x="120" y="428" width="47" height="48" rx="6" fill="#FFFFFF"/>
+<rect x="120" y="428" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="133" y="459" font-size="20" fill="#304350" >28</text>
+<rect x="171" y="428" width="47" height="48" rx="6" fill="#FFFFFF"/>
+<rect x="171" y="428" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="184" y="459" font-size="20" fill="#304350" >29</text>
+<rect x="222" y="428" width="47" height="48" rx="6" fill="#FFFFFF"/>
+<rect x="222" y="428" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="235" y="459" font-size="20" fill="#304350" >30</text>
+<rect x="273" y="428" width="47" height="48" rx="6" fill="#F1F3F5"/>
+<rect x="273" y="428" width="47" height="48" rx="6" fill="none" stroke="#EDF2F7"/>
+<text x="286" y="459" font-size="20" fill="#304350" >31</text>
+<rect x="21" y="497" width="11" height="11" rx="3" fill="#F9DDE0"/>
+<text x="39" y="507" font-size="12" fill="#40516A" >Праздник</text>
+<rect x="200" y="497" width="11" height="11" rx="3" fill="#E8EDF2"/>
+<text x="218" y="507" font-size="12" fill="#40516A" >Выходной</text>
+<rect x="21" y="518" width="11" height="11" rx="3" fill="#FFF0CA"/>
+<text x="39" y="528" font-size="12" fill="#40516A" >Сокращённый</text>
+<rect x="200" y="518" width="11" height="11" rx="3" fill="#E6F1FC"/>
+<text x="218" y="528" font-size="12" fill="#40516A" >Напоминание</text>
+<rect x="16" y="545" width="358" height="218" rx="12" fill="white"/>
+<text x="32" y="570" font-size="14" fill="#304350" font-weight="bold">Напоминания текущего месяца</text>
+<text x="32" y="603" font-size="14" fill="#BF3F4B" >13 октября — Проверить почту</text>
+<path d="M32 615H358" stroke="#EDF2F7"/>
+<text x="32" y="640" font-size="14" fill="#304350" >20 октября — Оплатить интернет</text>
+<path d="M32 652H358" stroke="#EDF2F7"/>
+<text x="32" y="677" font-size="14" fill="#8C96A5" text-decoration="line-through">8 октября — Отправить документы</text>
+<path d="M32 689H358" stroke="#EDF2F7"/>
+<rect x="128" y="783" width="132" height="38" rx="12" fill="white"/>
+<text x="139" y="810" font-size="23" fill="#304350" >‹</text>
+<text x="166" y="808" font-size="17" fill="#304350" >2026</text>
+<text x="239" y="810" font-size="23" fill="#304350" >›</text>
+<rect x="324" y="778" width="48" height="48" rx="24" fill="#4C92E9"/>
+<text x="337" y="812" font-size="28" fill="white" >+</text>
+</g></svg>
+

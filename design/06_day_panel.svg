@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="660" viewBox="0 0 800 660"><rect width="800" height="660" fill="#e8eef5"/>
+<text x="30" y="40" font-family="sans-serif" font-size="20" fill="#172540" font-weight="bold">Свой день</text>
+<rect x="20" y="65" width="360" height="510" rx="20" fill="#f7f9fc"/>
+<text x="40" y="104" font-family="sans-serif" font-size="22" fill="#172540" font-weight="bold">22.10.2026</text>
+<rect x="320" y="85" width="32" height="32" rx="10" fill="#fff"/>
+<path d="M328 93l16 16m0-16l-16 16" fill="none" stroke="#536b8b" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="40" y="143" width="320" height="196" rx="18" fill="white"/>
+<text x="52" y="168" font-family="sans-serif" font-size="12" fill="#67778e" font-weight="normal">Свойства дня</text>
+<rect x="52" y="181" width="296" height="56" rx="12" fill="#fff1ce"/>
+<text x="62" y="205" font-family="sans-serif" font-size="17" fill="#172540" font-weight="bold">Сокращённый</text>
+<text x="62" y="225" font-family="sans-serif" font-size="17" fill="#172540" font-weight="bold">рабочий день</text>
+<rect x="52" y="253" width="94" height="64" rx="12" fill="#f7f9fc"/>
+<text x="58" y="288" font-family="sans-serif" font-size="12" fill="#536b8b" font-weight="normal">Обычный</text>
+<rect x="152" y="253" width="94" height="64" rx="12" fill="#f7f9fc"/>
+<text x="158" y="288" font-family="sans-serif" font-size="12" fill="#536b8b" font-weight="normal">Праздник</text>
+<rect x="252" y="253" width="96" height="64" rx="12" fill="#dfeffb"/>
+<text x="258" y="288" font-family="sans-serif" font-size="12" fill="#245b9c" font-weight="bold">Сокращённый</text>
+<text x="40" y="383" font-family="sans-serif" font-size="19" fill="#172540" font-weight="bold">Напоминания</text>
+<rect x="203" y="359" width="36" height="36" rx="10" fill="#4c92e9"/>
+<path d="M221 369v16m-8-8h16" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="40" y="415" width="320" height="75" rx="14" fill="white"/>
+<text x="52" y="458" font-family="sans-serif" font-size="16" fill="#172540" font-weight="bold">09:00</text>
+<text x="112" y="458" font-family="sans-serif" font-size="16" fill="#172540" font-weight="normal">Съесть шоколадку</text>
+<text x="336" y="458" font-family="sans-serif" font-size="24" fill="#6b87aa" font-weight="normal">›</text>
+<text x="40" y="612" font-family="sans-serif" font-size="14" fill="#536b8b" font-weight="normal">Выбранный тип выделен</text>
+<text x="430" y="40" font-family="sans-serif" font-size="20" fill="#172540" font-weight="bold">Официальный праздник</text>
+<rect x="420" y="65" width="360" height="510" rx="20" fill="#f7f9fc"/>
+<text x="440" y="104" font-family="sans-serif" font-size="22" fill="#172540" font-weight="bold">01.01.2026</text>
+<rect x="720" y="85" width="32" height="32" rx="10" fill="#fff"/>
+<path d="M728 93l16 16m0-16l-16 16" fill="none" stroke="#536b8b" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="440" y="143" width="320" height="196" rx="18" fill="white"/>
+<text x="452" y="168" font-family="sans-serif" font-size="12" fill="#67778e" font-weight="normal">Свойства дня</text>
+<rect x="452" y="181" width="296" height="56" rx="12" fill="#f9e1e3"/>
+<text x="462" y="205" font-family="sans-serif" font-size="17" fill="#172540" font-weight="bold">Новый год</text>
+<rect x="452" y="253" width="94" height="64" rx="12" fill="#f7f9fc"/>
+<text x="458" y="288" font-family="sans-serif" font-size="12" fill="#7c8798" font-weight="normal">Обычный</text>
+<rect x="552" y="253" width="94" height="64" rx="12" fill="#e6eaf0"/>
+<text x="558" y="288" font-family="sans-serif" font-size="12" fill="#7c8798" font-weight="bold">Праздник</text>
+<rect x="652" y="253" width="96" height="64" rx="12" fill="#f7f9fc"/>
+<text x="658" y="288" font-family="sans-serif" font-size="12" fill="#7c8798" font-weight="normal">Сокращённый</text>
+<text x="440" y="383" font-family="sans-serif" font-size="19" fill="#172540" font-weight="bold">Напоминания</text>
+<rect x="603" y="359" width="36" height="36" rx="10" fill="#4c92e9"/>
+<path d="M621 369v16m-8-8h16" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="440" y="415" width="320" height="75" rx="14" fill="white"/>
+<text x="452" y="458" font-family="sans-serif" font-size="16" fill="#172540" font-weight="bold">09:00</text>
+<text x="512" y="458" font-family="sans-serif" font-size="16" fill="#172540" font-weight="normal">Поздравить близких</text>
+<text x="736" y="458" font-family="sans-serif" font-size="24" fill="#6b87aa" font-weight="normal">›</text>
+<text x="440" y="612" font-family="sans-serif" font-size="14" fill="#536b8b" font-weight="normal">Неактивные кнопки</text>
+</svg>
+
